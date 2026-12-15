@@ -25,5 +25,10 @@
   "devDependencies": {
     "@babel/core": "^7.20.0"
   },
-  "private": true
+  "private": true,
+  "overrides": {
+    "postcss": "^8.5.12",
+    "send": "^0.19.0",
+    "@xmldom/xmldom": "^0.8.15"
+  }
 }
