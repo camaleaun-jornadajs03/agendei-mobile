@@ -6,6 +6,7 @@ import { useState } from "react";
 import { Picker } from "@react-native-picker/picker";
 import Button from "../../components/button/button.jsx";
 import api from "../../constants/api.js";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 LocaleConfig.locales["pt-br"] = ptBR;
 LocaleConfig.defaultLocale = "pt-br";
@@ -18,10 +19,22 @@ function Schedule(props) {
     const id_doctor = props.route.params.id_doctor;
     const id_service = props.route.params.id_service;
 
+    const insets = useSafeAreaInsets();
     const [selectedDate, setSelectedDate] = useState("");
-    const [selectedHour, setSelectedHour] = useState("");
+    // The Picker shows its first item by default, so the state must start with it.
+    const [selectedHour, setSelectedHour] = useState("09:00");
 
     async function ClickBooking() {
+        if (!selectedDate) {
+            Alert.alert("Selecione o dia da reserva");
+            return;
+        }
+
+        if (!selectedHour) {
+            Alert.alert("Selecione o horário da reserva");
+            return;
+        }
+
         try {
             const response = await api.post("/appointments", {
                 id_doctor: id_doctor,
@@ -42,7 +55,7 @@ function Schedule(props) {
         }
     }
 
-    return <View style={styles.container}>
+    return <View style={{ ...styles.container, marginBottom: styles.container.marginBottom + insets.bottom }}>
         <View>
             <Calendar theme={styles.theme}
                 onDayPress={(day) => {

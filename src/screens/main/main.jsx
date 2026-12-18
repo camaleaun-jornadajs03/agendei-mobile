@@ -1,5 +1,6 @@
 import { Image } from "react-native";
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { useIsFocused } from '@react-navigation/native';
 import icon from "../../constants/icon.js";
 
 import AbaHome from "../abahome/abahome.jsx";
@@ -7,6 +8,19 @@ import AbaCalendar from "../abacalendar/abacalendar.jsx";
 import AbaProfile from "../abaprofile/abaprofile.jsx";
 
 const Tab = createBottomTabNavigator();
+
+// React Navigation 7 removed the unmountOnBlur option. This keeps the
+// same behaviour: the tab unmounts when it loses focus and reloads its
+// data when it comes back.
+function UnmountOnBlur({ children }) {
+    const isFocused = useIsFocused();
+
+    return isFocused ? children : null;
+}
+
+function unmountOnBlurLayout({ children }) {
+    return <UnmountOnBlur>{children}</UnmountOnBlur>;
+}
 
 function Main() {
     return <Tab.Navigator>
@@ -29,7 +43,7 @@ function Main() {
             }
         }} />
 
-        <Tab.Screen name="Calendar" component={AbaCalendar} options={{
+        <Tab.Screen name="Calendar" component={AbaCalendar} layout={unmountOnBlurLayout} options={{
             headerTitleAlign: "center",
             headerTitle: () => {
                 return <Image source={icon.logo} style={
@@ -40,7 +54,6 @@ function Main() {
                 } />
             },
             tabBarShowLabel: false,
-            unmountOnBlur: true,
             tabBarIcon: ({ focused }) => {
                 return <Image source={icon.calendar} style={
                     {
@@ -52,7 +65,7 @@ function Main() {
             }
         }} />
 
-        <Tab.Screen name="Profile" component={AbaProfile} options={{
+        <Tab.Screen name="Profile" component={AbaProfile} layout={unmountOnBlurLayout} options={{
             headerTitleAlign: "center",
             headerTitle: () => {
                 return <Image source={icon.logo} style={
@@ -60,7 +73,6 @@ function Main() {
                 } />
             },
             tabBarShowLabel: false,
-            unmountOnBlur: true,
             tabBarIcon: ({ focused }) => {
                 return <Image source={icon.profile} style={
                     {
