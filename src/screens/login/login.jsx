@@ -5,12 +5,14 @@ import Button from "../../components/button/button.jsx";
 import { useContext, useState } from "react";
 import api from "../../constants/api.js";
 import { AuthContext } from "../../contexts/auth.js";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 function Login(props) {
 
     const { setUser } = useContext(AuthContext);
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
+    const insets = useSafeAreaInsets();
 
 
     async function ExecuteLogin() {
@@ -33,7 +35,7 @@ function Login(props) {
         }
     }
 
-    return <View style={styles.container}>
+    return <View style={{ ...styles.container, paddingBottom: styles.container.padding + insets.bottom }}>
 
         <View style={styles.containerLogo}>
             <Image source={icon.logo} style={styles.logo} />
@@ -42,12 +44,14 @@ function Login(props) {
         <View>
             <View style={styles.containerInput}>
                 <TextInput placeholder="E-mail" style={styles.input}
+                    autoCapitalize="none" autoCorrect={false} keyboardType="email-address"
                     onChangeText={(texto) => setEmail(texto)} />
             </View>
             <View style={styles.containerInput}>
                 <TextInput placeholder="Senha"
                     style={styles.input}
                     secureTextEntry={true}
+                    autoCapitalize="none" autoCorrect={false}
                     onChangeText={(texto) => setPassword(texto)} />
             </View>
             <Button text="Acessar" onPress={ExecuteLogin} />
