@@ -19,9 +19,20 @@ function Schedule(props) {
     const id_service = props.route.params.id_service;
 
     const [selectedDate, setSelectedDate] = useState("");
-    const [selectedHour, setSelectedHour] = useState("");
+    // The Picker shows its first item by default, so the state must start with it.
+    const [selectedHour, setSelectedHour] = useState("09:00");
 
     async function ClickBooking() {
+        if (!selectedDate) {
+            Alert.alert("Selecione o dia da reserva");
+            return;
+        }
+
+        if (!selectedHour) {
+            Alert.alert("Selecione o horário da reserva");
+            return;
+        }
+
         try {
             const response = await api.post("/appointments", {
                 id_doctor: id_doctor,
